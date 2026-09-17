@@ -119,22 +119,30 @@
       </div>
       <button type="button" class="dc-card__add dc-card__add--soldout" disabled>Em breve</button>
     {%- else -%}
+      {%- comment -%}
+        Pix e parcelas por produto (metafields `dropchina.*`), com fallback no padrão da loja
+        (10x, Pix 5% OFF). O valor em destaque é o PIX — é o que o Augusto anuncia; o parcelado
+        fica na linha de baixo. Mesma regra da PDP (sections/dc-pdp.liquid).
+      {%- endcomment -%}
+      {%- assign card_inst_n = product.metafields.dropchina.installments_max.value | default: 10 -%}
+      {%- if card_inst_n < 1 -%}{%- assign card_inst_n = 10 -%}{%- endif -%}
+      {%- assign installment = p_var.price | divided_by: card_inst_n -%}
+      {%- assign card_pix = p_var.price | times: 0.95 | round -%}
+      {%- assign card_pix_meta = product.metafields.dropchina.pix_price.value -%}
+      {%- if card_pix_meta != blank and card_pix_meta > 0 -%}
+        {%- assign card_pix = card_pix_meta | times: 100 | round -%}
+      {%- endif -%}
+
       <div class="dc-card__price-stack">
         {%- if on_sale -%}
           <span class="dc-card__price-old">{{ p_var.compare_at_price | money }}</span>
         {%- endif -%}
         <div class="dc-card__price-row">
-          <span class="dc-card__price{% if on_sale %} dc-card__price--sale{% endif %}">{{ p_var.price | money }}</span>
+          <span class="dc-card__price{% if on_sale %} dc-card__price--sale{% endif %}">{{ card_pix | money }}</span>
+          <span class="dc-card__price-tag">no Pix</span>
         </div>
       </div>
-      {%- comment -%}
-        Parcelas por produto (metafield `dropchina.installments_max`), com fallback em 10x —
-        o padrão da loja. Nas impressoras 3D o Augusto anuncia 12x/18x. Mesma regra da PDP.
-      {%- endcomment -%}
-      {%- assign card_inst_n = product.metafields.dropchina.installments_max.value | default: 10 -%}
-      {%- if card_inst_n < 1 -%}{%- assign card_inst_n = 10 -%}{%- endif -%}
-      {%- assign installment = p_var.price | divided_by: card_inst_n -%}
-      <div class="dc-card__installments">em até <b>{{ card_inst_n }}x {{ installment | money }}</b> sem juros</div>
+      <div class="dc-card__installments">ou <b>{{ card_inst_n }}x {{ installment | money }}</b> sem juros</div>
       {%- if p_var.price >= 100000 -%}
         <div class="dc-card__shipping"><span class="dc-card__pulse"></span> Frete grátis</div>
       {%- endif -%}
