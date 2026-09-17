@@ -75,15 +75,66 @@ estava em uso na Snapmaker.
 
 ---
 
+## Os "dois cliques no painel" — o que dá e o que não dá por API (testado 17/09)
+
+O Gabriel lembrou certo: **um agente já tinha automatizado parte disso.** Mapeado e testado
+na prática, os três botões se comportam diferente:
+
+| Botão do painel | Automatizável? | Como |
+|---|---|---|
+| **Criar vínculo multiloja** | ✅ **sim** | `produtosLojas.create` — ver `criar-vinculos-shopify.ts`, validado 13/jul |
+| **Exportar produtos multiloja** (produto novo) | ⚠️ **contornável** | não existe API; o caminho é criar na Shopify via CLI e **depois** vincular |
+| **Sincronizar preços do sistema na loja virtual** | ❌ **não** | testado e confirmado abaixo |
+
+### Preço do vínculo é somente leitura pela API — testado, não suposto
+
+O vínculo multiloja guarda um **preço próprio** (snapshot), e é esse que a Shopify lê. Tentei
+as duas saídas plausíveis no vínculo do `A1 mini` (id 1001762669), e **as duas falham**:
+
+- `produtosLojas.update` com `preco` → **404** "recurso não encontrado" — apesar de
+  `IUpdateBody` no SDK declarar `preco?: number`. **O tipo mente** (de novo).
+- `produtosLojas.delete` + `create` com o preço novo → delete dá **404**, create dá
+  "erro ao validar os dados".
+
+O vínculo ficou intacto nos dois testes (nada quebrou). **Conclusão: sincronizar preço de
+vínculo existente é clique humano, ponto.**
+
+### Mas o vínculo NOVO nasce com o preço certo
+
+`produtosLojas.create` **aceita `preco`**. Então, para produto novo, dá para pular o clique:
+criar o vínculo já com o preço final. Foi o que foi feito com a P2S (vínculo 1020349906,
+preço 10000) e o Bambu A1 (1020349907, preço 3170) — **esses dois não precisam do clique**.
+
+Os dois que já tinham vínculo (`A1 mini` = 5999, `Impressora Snapmaker` = 16900) **seguem com o
+preço velho no vínculo** e dependem do clique do Augusto.
+
+### Estoque na Shopify: a CLI não tem escopo
+
+Escrever estoque via `shopify store execute` dá **ACCESS_DENIED — requer `write_inventory`**.
+É o mesmo tipo de bloqueio de escopo já documentado em `vinculo-shopify-fix.md`. A CLI escreve
+produto, preço, imagem e publicação, mas **não estoque**. Para isso existe
+`sync-estoque-shopify.ts`, que usa o app "Bling Estoque" por `client_credentials` — mas exige
+`SHOPIFY_STORE`, `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET` e `SHOPIFY_LOCATION_ID` no
+`.env` do `mcp-bling/`, **que hoje não estão lá**. Preencher destrava o sync de estoque
+automático (e o cron).
+
+Gotchas da mutation, para quem for mexer: exige a diretiva `@idempotent(key:)` com UUID novo
+por request, e `changeFromQuantity` dentro de `InventoryQuantityInput`. Os campos
+`ignoreCompareQuantity` e `compareQuantity` **não existem** nesta versão da API.
+
+---
+
 ## 🔴 O que falta — e por que ninguém vende ainda
 
-1. **Estoque zerado.** Os 4 estão no ar com preço e NCM, mas com saldo **0** no Bling (só a
-   Snapmaker tem 10). **Sem saldo, não vende.** O Augusto precisa lançar. Estoque nasce no
-   Bling e desce sozinho para a loja.
-2. **O 5º produto** nunca foi mandado.
-3. **Clicar no painel do Bling** (não tem API para isso):
-   - *Integrações → Shopify → Exportar produtos multiloja* (loja "Dropchina oficial", depósito Geral)
-   - *Sincronizar preços do sistema na loja virtual* — senão o vínculo guarda o preço velho
+1. **Estoque lançado em 17/09** (pedido do Gabriel): **10** no `A1 mini`, `Bambu A1` e
+   `Impressora Snapmaker`. A **P2S Combo fica em 0** — ainda não chegou.
+   No Bling está certo nos 4. Na **Shopify**, `A1 mini` e `Snapmaker` já mostram 10 (tinham
+   vínculo antigo, o push nativo funcionou), mas o **`Bambu A1` ainda mostra 0**: o vínculo dele
+   nasceu agora e o push do Bling ainda não rodou. Resolve sozinho no próximo sync, ou na mão.
+2. **O 5º produto** — o Augusto só responde em 18/09.
+3. **Um clique só, e só para 2 produtos:** *Sincronizar preços do sistema na loja virtual*, por
+   causa do `A1 mini` (vínculo em 5999, deveria ser 4760) e da `Snapmaker` (16900 → 12999).
+   A P2S e o Bambu A1 **não precisam** — o vínculo deles já nasceu com o preço certo.
 4. **GTIN ausente** nos 3 Bambu Lab. Deixado em branco de propósito: **GTIN errado é pior que
    vazio**. Preencher quando o Augusto fotografar o código de barras da caixa.
 5. **Frete acima de 30 kg não está na tabela** — nenhum destes passa disso hoje (o mais pesado é a

@@ -1,7 +1,7 @@
 # STATUS ATUAL — DropChina
 
 > **Este é o documento de entrada. Se a pergunta é "qual o status atual?", a resposta está aqui.**
-> Última atualização: **16/set/2026** · Branch: `feat/shopify-ui-institucional`
+> Última atualização: **17/set/2026** · Branch: `feat/shopify-ui-institucional`
 >
 > ⚠️ Existe um `docs/STATUS.md` antigo (17/jun) — **ignorar**, foi superado por este.
 
@@ -24,7 +24,7 @@ quê. O gargalo deixou de ser operacional e virou **conversão**.
 | **Pedido Shopify → Bling** | ✅ **Testado ponta a ponta em 04/ago.** Entra em segundos, **com CPF**, SKU casado, canal certo. Cancelar na Shopify vira Cancelado no Bling |
 | **Estoque Bling → Shopify** | Sincronizado, **0 divergências** |
 | **Exclusão Bling → Shopify** | Coberta por `sync-exclusoes-shopify.ts` — ⚠️ **ainda não agendada em cron** |
-| **Catálogo** | 166 produtos no Bling · 121 na Shopify · **101/154 com GTIN** · 4 impressoras 3D subidas em 16/09 (2 novas + 2 atualizadas), com NCM `8485.20.00`, **saldo 0 exceto Snapmaker** |
+| **Catálogo** | 166 produtos no Bling · 121 na Shopify · **101/154 com GTIN** · 4 impressoras 3D subidas em 16/09 (2 novas + 2 atualizadas), com NCM `8485.20.00` e **estoque 10 lançado em 17/09** (P2S em 0, não chegou) |
 | **Vendas** | **0 pedidos na Shopify.** Os 8 do Bling são do Mercado Livre, de nov/2024 |
 | **Medição** | ✅ **Clarity** (`y70lfm3dio`) e **GA4** (`G-KZ4CGVHY7X`) no ar, confirmados no HTML · Search Console validado + sitemap · Merchant Center `5843491607` Active. Falta Pixel e banner LGPD |
 | **Marca** | 🟡 Instagram, Facebook, YouTube e Google Meu Negócio próprios criados (23/08) · logo escolhida, falta vetorizar e aplicar · ✅ ficha do Google e Reclame Aqui **já são da empresa** (resolvido set/2026) |
@@ -63,10 +63,13 @@ quê. O gargalo deixou de ser operacional e virou **conversão**.
 - [ ] Abrir a caixa `contato@` procurando cobrança do `cloudclu` (ver seção de infraestrutura)
 
 ### Augusto
-- [ ] 🔴 **Lançar o estoque das 4 impressoras 3D** (16/09) — estão no ar com preço e NCM, mas com
-      saldo 0 no Bling, então **não vendem**. Só a Snapmaker tem saldo (10)
-- [ ] 🔴 **Mandar o 5º produto** — ele falou "5 modelo" no WhatsApp e mandou 4
-- [ ] Clicar **"Sincronizar preços do sistema na loja virtual"** toda vez que mexer em preço — não sobe sozinho
+- [x] ~~Lançar o estoque das impressoras 3D~~ ✅ **feito 17/09** — 10 em `A1 mini`, `Bambu A1` e
+      `Impressora Snapmaker`. A **P2S Combo fica em 0** (não chegou)
+- [ ] 🔴 **Mandar o 5º produto** — falou "5 modelo" no WhatsApp e mandou 4. Responde em 18/09
+- [ ] **Sincronizar preços do sistema na loja virtual** — só por causa de 2 produtos, cujo vínculo
+      é antigo e guarda o preço velho: `A1 mini` (5999 → 4760) e `Snapmaker` (16900 → 12999).
+      A P2S e o Bambu A1 não precisam: o vínculo deles nasceu por API já com o preço certo
+      ⚠️ Vale sempre: **todo** ajuste de preço em produto já vinculado exige esse clique
 - [ ] **Exportar os 43 produtos sem vínculo** ("Exportar produtos multiloja")
 - [ ] Fotografar o **código de barras** das caixas em estoque — destrava os 53 GTIN faltantes
 - [ ] Confirmar com a contadora os 2 NCM corrigidos por conta própria (figurinhas e kit de cozinha)
@@ -119,6 +122,10 @@ quê. O gargalo deixou de ser operacional e virou **conversão**.
 - Filtros de data **só funcionam com o par** inicial+final. Só o inicial devolve o catálogo inteiro **sem avisar**
 - A **listagem não traz `tributacao`** — NCM aparece vazio. Só `produtos.find` traz
 - O **vínculo multiloja tem preço próprio** (snapshot do último sync). A Shopify lê esse, não o preço do produto
+- **O preço do vínculo multiloja é SOMENTE LEITURA pela API** (testado 17/09): `produtosLojas.update`
+  com `preco` dá **404** e `delete`+`create` também falha — apesar de o tipo `IUpdateBody` declarar
+  `preco?: number`. Sincronizar preço de vínculo **existente** é clique humano. **Mas**
+  `produtosLojas.create` aceita `preco`: vínculo **novo** já nasce com o preço certo e dispensa o clique
 - **Gravar imagem externa usa `midia.imagens.imagensURL`**, array de `{ link }` — e **não**
   `midia.imagens.externas`, que é só o formato de **leitura** (é onde o `find` devolve). Mandar
   `externas` no update faz a API responder **200 e descartar a mídia em silêncio**; mandar os dois
