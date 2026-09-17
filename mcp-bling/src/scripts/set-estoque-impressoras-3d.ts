@@ -1,7 +1,8 @@
 /**
  * Lança estoque das impressoras 3D subidas em 16/set/2026.
  *
- * O Augusto pediu 10 de cada, MENOS a P2S Combo — que ainda não chegou e fica em 0.
+ * 10 de cada, nos 4. (Em 17/09 a P2S ficou em 0 por não ter chegado; o Gabriel depois
+ * pediu os 4 com estoque.)
  *
  * Usa operação de BALANÇO ('B' = define saldo absoluto, não soma), no depósito padrão
  * (Geral, id 14888019804). O estoque nasce no Bling e desce sozinho para a Shopify.
@@ -14,7 +15,7 @@ import { withBling } from '../api/client.js'
 const DRY = process.argv.includes('--dry')
 
 const ALVOS: { id: number; codigo: string; quantidade: number; nota?: string }[] = [
-  { id: 16706875287, codigo: 'Bambu P2S Combo', quantidade: 0, nota: 'não chegou — fica zerada' },
+  { id: 16706875287, codigo: 'Bambu P2S Combo', quantidade: 10 },
   { id: 16666672161, codigo: 'A1 mini', quantidade: 10 },
   { id: 16706875289, codigo: 'Bambu A1', quantidade: 10 },
   { id: 16666672210, codigo: 'Impressora Snapmaker', quantidade: 10 },

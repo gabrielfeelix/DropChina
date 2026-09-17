@@ -127,8 +127,14 @@
           <span class="dc-card__price{% if on_sale %} dc-card__price--sale{% endif %}">{{ p_var.price | money }}</span>
         </div>
       </div>
-      {%- assign installment = p_var.price | divided_by: 10 -%}
-      <div class="dc-card__installments">em até <b>10x {{ installment | money }}</b> sem juros</div>
+      {%- comment -%}
+        Parcelas por produto (metafield `dropchina.installments_max`), com fallback em 10x —
+        o padrão da loja. Nas impressoras 3D o Augusto anuncia 12x/18x. Mesma regra da PDP.
+      {%- endcomment -%}
+      {%- assign card_inst_n = product.metafields.dropchina.installments_max.value | default: 10 -%}
+      {%- if card_inst_n < 1 -%}{%- assign card_inst_n = 10 -%}{%- endif -%}
+      {%- assign installment = p_var.price | divided_by: card_inst_n -%}
+      <div class="dc-card__installments">em até <b>{{ card_inst_n }}x {{ installment | money }}</b> sem juros</div>
       {%- if p_var.price >= 100000 -%}
         <div class="dc-card__shipping"><span class="dc-card__pulse"></span> Frete grátis</div>
       {%- endif -%}

@@ -8,8 +8,26 @@
     assign on_sale = true
     assign savings_pct = compare_price | minus: current_price | times: 100 | divided_by: compare_price | round
   endif
+  comment
+    Pix e parcelamento por produto (metafields `dropchina.*`), com fallback no padrão da loja.
+    Por que: o desconto Pix da loja é 5%, mas em item de ticket alto o Augusto negocia mais
+    (impressora 3D: 14.999 no cartão → 12.999 no Pix, ~13%). E o parcelamento varia: 10x na
+    loja, 12x ou 18x nas impressoras. Sem isso, a PDP anunciava um valor diferente do
+    combinado no WhatsApp. Ver docs/handoff-2026-09-16-impressoras-3d.md.
+    `price` é sempre o valor CHEIO (cartão); o Pix é derivado daqui, nunca cadastrado no preço.
+  endcomment
   assign pix_price_cents = current_price | times: 0.95 | round
-  assign installment_cents = current_price | divided_by: 10
+  assign pix_meta = product_obj.metafields.dropchina.pix_price.value
+  if pix_meta != blank and pix_meta > 0
+    assign pix_price_cents = pix_meta | times: 100 | round
+  endif
+  assign pix_off_pct = current_price | minus: pix_price_cents | times: 100 | divided_by: current_price | round
+
+  assign installments_n = product_obj.metafields.dropchina.installments_max.value | default: 10
+  if installments_n < 1
+    assign installments_n = 10
+  endif
+  assign installment_cents = current_price | divided_by: installments_n
 
   assign rating_meta = product_obj.metafields.reviews.rating.value
   assign rating_avg = 0
@@ -216,8 +234,8 @@
           <span class="dc-pdp-info__price-off" data-dc-price-off {% unless on_sale %}hidden{% endunless %}>{%- if on_sale -%}−{{ savings_pct }}%{%- endif -%}</span>
         </div>
         <div class="dc-pdp-info__installments">
-          em até <b data-dc-installments>10x {{ installment_cents | money }}</b> sem juros
-          <span class="dc-pdp-info__pix-pill">ou <b data-dc-pix>{{ pix_price_cents | money }}</b> no Pix · <b>5% OFF</b></span>
+          em até <b data-dc-installments>{{ installments_n }}x {{ installment_cents | money }}</b> sem juros
+          <span class="dc-pdp-info__pix-pill">ou <b data-dc-pix>{{ pix_price_cents | money }}</b> no Pix · <b data-dc-pix-off>{{ pix_off_pct }}% OFF</b></span>
         </div>
         {%- endif -%}
 
@@ -530,8 +548,19 @@
         offEl.hidden = !onSaleNow;
         if (onSaleNow) offEl.textContent = '−' + Math.round((v.compare_at_price - v.price) * 100 / v.compare_at_price) + '%';
       }
-      if (instEl) instEl.textContent = '10x ' + money(Math.floor(v.price / 10));
-      if (pixEl) pixEl.textContent = money(Math.round(v.price * 0.95));
+      // Mesmas regras do Liquid acima: parcelas e Pix vêm do metafield do produto quando
+      // existem. Sem isto, trocar de variante reescrevia com o 10x/5% fixos e contradizia
+      // o que a página mostrou no carregamento.
+      var nInst = {{ installments_n }};
+      var pixFixed = {{ pix_price_cents }};
+      var basePrice = {{ current_price }};
+      if (instEl) instEl.textContent = nInst + 'x ' + money(Math.floor(v.price / nInst));
+      if (pixEl) {
+        var pixNow = (pixFixed && v.price === basePrice) ? pixFixed : Math.round(v.price * 0.95);
+        pixEl.textContent = money(pixNow);
+        var pixOffEl = container.querySelector('[data-dc-pix-off]');
+        if (pixOffEl) pixOffEl.textContent = Math.round((v.price - pixNow) * 100 / v.price) + '% OFF';
+      }
 
       if (addBtn2) {
         addBtn2.disabled = !v.available;
