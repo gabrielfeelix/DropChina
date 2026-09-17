@@ -1,7 +1,7 @@
 # STATUS ATUAL — DropChina
 
 > **Este é o documento de entrada. Se a pergunta é "qual o status atual?", a resposta está aqui.**
-> Última atualização: **23/ago/2026** · Branch: `feat/shopify-ui-institucional`
+> Última atualização: **16/set/2026** · Branch: `feat/shopify-ui-institucional`
 >
 > ⚠️ Existe um `docs/STATUS.md` antigo (17/jun) — **ignorar**, foi superado por este.
 
@@ -24,10 +24,10 @@ quê. O gargalo deixou de ser operacional e virou **conversão**.
 | **Pedido Shopify → Bling** | ✅ **Testado ponta a ponta em 04/ago.** Entra em segundos, **com CPF**, SKU casado, canal certo. Cancelar na Shopify vira Cancelado no Bling |
 | **Estoque Bling → Shopify** | Sincronizado, **0 divergências** |
 | **Exclusão Bling → Shopify** | Coberta por `sync-exclusoes-shopify.ts` — ⚠️ **ainda não agendada em cron** |
-| **Catálogo** | 164 produtos no Bling (154 ativos + 6 na lixeira + 4 inativos) · 119 na Shopify · **101/154 com GTIN** |
+| **Catálogo** | 166 produtos no Bling · 121 na Shopify · **101/154 com GTIN** · 4 impressoras 3D subidas em 16/09 (2 novas + 2 atualizadas), com NCM `8485.20.00`, **saldo 0 exceto Snapmaker** |
 | **Vendas** | **0 pedidos na Shopify.** Os 8 do Bling são do Mercado Livre, de nov/2024 |
 | **Medição** | ✅ **Clarity** (`y70lfm3dio`) e **GA4** (`G-KZ4CGVHY7X`) no ar, confirmados no HTML · Search Console validado + sitemap · Merchant Center `5843491607` Active. Falta Pixel e banner LGPD |
-| **Marca** | 🟡 Instagram, Facebook, YouTube e Google Meu Negócio próprios criados (23/08) · logo escolhida, falta vetorizar e aplicar · ⚠️ **ficha FALSA no Google se passando pela empresa** e Reclame Aqui sob controle de terceiro |
+| **Marca** | 🟡 Instagram, Facebook, YouTube e Google Meu Negócio próprios criados (23/08) · logo escolhida, falta vetorizar e aplicar · ✅ ficha do Google e Reclame Aqui **já são da empresa** (resolvido set/2026) |
 
 ---
 
@@ -39,8 +39,8 @@ quê. O gargalo deixou de ser operacional e virou **conversão**.
 2. **Gateway nunca testado com cartão real** — o teste de 04/ago validou Shopify→Bling, não a Pagar.me
 3. **43 produtos do Bling sem vínculo** com a loja — nunca foram exportados, não existem na vitrine
 4. **Fundação de marca iniciada em 23/08** — contas próprias no ar, ver
-   `docs/handoff-2026-08-23.md`. Sobraram 3 bloqueios de terceiros: recurso do Facebook,
-   dono da ficha do Google Meu Negócio, e validação do Reclame Aqui pela contabilidade
+   `docs/handoff-2026-08-23.md`. A ficha do Google e o Reclame Aqui **foram resolvidos**
+   (set/2026) e hoje são da empresa. Sobrou o recurso do Facebook
 5. **43 produtos fora do sitemap** — 76 no sitemap contra 119 na loja. Fora do sitemap, o Google
    não indexa. Achado em 23/08, não investigado
 
@@ -63,6 +63,9 @@ quê. O gargalo deixou de ser operacional e virou **conversão**.
 - [ ] Abrir a caixa `contato@` procurando cobrança do `cloudclu` (ver seção de infraestrutura)
 
 ### Augusto
+- [ ] 🔴 **Lançar o estoque das 4 impressoras 3D** (16/09) — estão no ar com preço e NCM, mas com
+      saldo 0 no Bling, então **não vendem**. Só a Snapmaker tem saldo (10)
+- [ ] 🔴 **Mandar o 5º produto** — ele falou "5 modelo" no WhatsApp e mandou 4
 - [ ] Clicar **"Sincronizar preços do sistema na loja virtual"** toda vez que mexer em preço — não sobe sozinho
 - [ ] **Exportar os 43 produtos sem vínculo** ("Exportar produtos multiloja")
 - [ ] Fotografar o **código de barras** das caixas em estoque — destrava os 53 GTIN faltantes
@@ -72,8 +75,6 @@ quê. O gargalo deixou de ser operacional e virou **conversão**.
 ### Decisões pendentes
 - **B2C × PME** — o público declarado inclui PMEs, e toner é recompra, não impulso. Muda se o
   esforço vai para Instagram ou para Google/WhatsApp. Ver `marketing/plano-fundacao-marca.md`
-- **Ficha falsa no Google** — denunciar a `DropChina` de Guabirotuba/Curitiba, que é terceiro se
-  passando pela empresa. Ver `docs/handoff-2026-08-23.md`
 - **Marca DropChina em massa** nos toners/papel — o Augusto pediu. Tensão: marca própria em item de
   terceiro é motivo de denúncia no ML
 - **Provedor de e-mail** para sair do revendedor
@@ -85,7 +86,9 @@ quê. O gargalo deixou de ser operacional e virou **conversão**.
 | Assunto | Documento |
 |---|---|
 | **Este resumo** | `STATUS.md` (aqui) |
-| Último dia de trabalho detalhado | `docs/handoff-2026-08-23.md` — contas de marca e medição |
+| **Handoff mais recente** | `docs/handoff-2026-09-16.md` — **como Shopify↔Bling funcionam, o que o agente escreve em cada um, e a tarefa dos 5 produtos novos** |
+| Marca (posicionamento, identidade, voz) | `brand/DOSSIE-MARCA.md` |
+| Contas de marca e medição | `docs/handoff-2026-08-23.md` |
 | Dia anterior | `docs/handoff-2026-08-03.md` |
 | Dia em que o pagamento entrou no ar | `docs/handoff-2026-07-30.md` |
 | **O que sobe do Bling e o que é botão** | `docs/handoff-2026-08-03.md` §2 |
@@ -105,7 +108,10 @@ quê. O gargalo deixou de ser operacional e virou **conversão**.
 - **"Lançar estoque" e "lançar contas" desligados na NF-e é intencional** — evita baixa dupla
 - **Idioma padrão pt-PT não tem conserto** — a Shopify não deixa trocar; pt-BR entrou como secundário
 - **SKU com espaço** (`1105 EVOLUT`, `tn660 DropChina`) é a convenção histórica, não corrupção
-- **Imagens do Bling em modo URL externa é decisão**, não bug — o pipeline escreve `imagensURL`
+- **Imagens do Bling em modo URL externa é decisão**, não bug — o pipeline escreve `imagensURL`.
+  Mas **a imagem sobe do Bling para a Shopify** pelo botão *"Exportar produtos multiloja"* — não
+  precisa cadastrar nos dois lados. Como o preço, exige o clique: não vai sozinho. Ver
+  `docs/handoff-2026-08-03.md` §7
 - **Os 3 preços da faixa de frete >30kg** (215/360/560) foram estimados, não são custo real
 
 ### Armadilhas da API v3 do Bling
@@ -113,6 +119,11 @@ quê. O gargalo deixou de ser operacional e virou **conversão**.
 - Filtros de data **só funcionam com o par** inicial+final. Só o inicial devolve o catálogo inteiro **sem avisar**
 - A **listagem não traz `tributacao`** — NCM aparece vazio. Só `produtos.find` traz
 - O **vínculo multiloja tem preço próprio** (snapshot do último sync). A Shopify lê esse, não o preço do produto
+- **Gravar imagem externa usa `midia.imagens.imagensURL`**, array de `{ link }` — e **não**
+  `midia.imagens.externas`, que é só o formato de **leitura** (é onde o `find` devolve). Mandar
+  `externas` no update faz a API responder **200 e descartar a mídia em silêncio**; mandar os dois
+  juntos também falha. `midia.video` é obrigatório no objeto. Descoberto em 16/09 —
+  ver `mcp-bling/src/scripts/set-imagens-3d.ts`
 
 ### Acesso à hospedagem
 - **2083** = cPanel · **2096** = webmail · **2087** = WHM do revendedor (nunca funciona para nós)
@@ -146,6 +157,10 @@ npx tsx src/scripts/check-pedidos.ts             # últimos pedidos no Bling, co
 npx tsx src/scripts/audit-alteracoes.ts A B      # o que mudou no Bling entre duas datas
 python3 ../scripts/cpanel-audit.py               # zona DNS, caixas de e-mail, quota
 ```
+
+⚠️ **O token do Bling expirou** (16/09): `invalid_grant — refresh token has expired`. Rodar
+`cd mcp-bling && npm run authorize` antes de qualquer script. O erro anterior era *"Empresa
+inativa"* (fatura de agosto) — mudou, o que sugere que a fatura foi paga.
 
 ⚠️ Rodar o cron **em uma máquina só** — o refresh token do Bling rotaciona e duas máquinas se
 invalidam mutuamente.
