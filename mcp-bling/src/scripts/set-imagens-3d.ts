@@ -22,7 +22,8 @@ const ALVOS: { id: number; codigo: string; imagens: string[] }[] = [
   {
     id: 16706875287,
     codigo: 'Bambu P2S Combo',
-    imagens: [`${CDN}/3DPRIME_P2SE-scaled-1.avif`, `${CDN}/combo_2026.avif`],
+    // combo_2026.avif REMOVIDA em 17/09: arte do 3dprime com preço e WhatsApp deles
+    imagens: [`${CDN}/3DPRIME_P2SE-scaled-1.avif`],
   },
   {
     id: 16666672161,

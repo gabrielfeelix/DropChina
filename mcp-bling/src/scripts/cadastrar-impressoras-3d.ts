@@ -6,9 +6,11 @@
  *   npx tsx src/scripts/cadastrar-impressoras-3d.ts --dry   # não grava
  *   npx tsx src/scripts/cadastrar-impressoras-3d.ts         # grava
  *
- * Depois de rodar, no painel do Bling:
- *   1. Integrações → Shopify → "Exportar produtos multiloja" (loja Dropchina oficial, depósito Geral)
- *   2. "Sincronizar preços do sistema na loja virtual"  ← senão a loja fica no preço velho
+ * Depois de rodar (ver docs/handoff-2026-09-16-impressoras-3d.md, seção dos "dois cliques"):
+ *   - Vínculo multiloja: dá por API (`produtosLojas.create`), e o vínculo NOVO já nasce com o
+ *     preço certo — não precisa de clique. Ver criar-vinculos-shopify.ts
+ *   - "Sincronizar preços do sistema na loja virtual": só é necessário para produto cujo vínculo
+ *     JÁ EXISTIA (o vínculo guarda preço próprio, e a API não deixa atualizar — testado 17/09)
  *
  * NCM 8485.20.00 = fabricação aditiva (impressora 3D FDM). Já validado e em uso nos
  * produtos existentes (A1 Combo id 16666672161, Snapmaker id 16666672210).
@@ -47,10 +49,9 @@ const PRODUTOS: Produto[] = [
       'Impressora 3D Bambu Lab P2S Combo com AMS 2 Pro. FDM de câmara fechada até 50°C, 600 mm/s, ' +
       'bico até 300°C e mesa até 110°C. Volume 25,6×25,6×25,6 cm. Imprime PLA, PETG, ABS, ASA, TPU, PA, PC e compostos com fibra. ' +
       'Multicor automático com AMS 2 Pro e secagem ativa de filamento. Bivolt.',
-    imagens: [
-      'https://3dprime.com.br/wp-content/uploads/3DPRIME_P2SE-scaled-1.avif',
-      'https://3dprime.com.br/wp-content/uploads/combo_2026.avif',
-    ],
+    // ⚠️ NÃO reincluir `combo_2026.avif`: arte promocional do 3dprime, com preço e
+    // WhatsApp DELES. O Augusto mandou tirar (17/09).
+    imagens: ['https://3dprime.com.br/wp-content/uploads/3DPRIME_P2SE-scaled-1.avif'],
   },
   {
     // JÁ EXISTE no Bling — atualiza preço, peso e descrição. NÃO trocar o código (quebra o vínculo).
@@ -152,9 +153,8 @@ for (const p of PRODUTOS) {
 
 console.log(`
 ──────────────────────────────────────────────────────────
-Agora, NO PAINEL do Bling (não tem API para isso):
-  1. Integrações → Shopify → Exportar produtos multiloja
-     (loja "Dropchina oficial", depósito "Geral")
-  2. Sincronizar preços do sistema na loja virtual
-  3. Lançar o estoque de cada um — sem estoque não vende
+Próximos passos:
+  1. Vínculo multiloja → por API (produtosLojas.create), já com o preço certo
+  2. "Sincronizar preços" no painel → SÓ para produto de vínculo antigo
+  3. Lançar o estoque — sem saldo não vende (set-estoque-impressoras-3d.ts)
 ──────────────────────────────────────────────────────────`)

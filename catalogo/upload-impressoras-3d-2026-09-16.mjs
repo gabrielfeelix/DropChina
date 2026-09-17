@@ -49,12 +49,15 @@ const PRODUTOS = [
     vendor: "Bambu Lab",
     productType: "Impressoras 3D",
     tags: ["categoria-impressao-3d", "marca-bambu-lab"],
-    price: "10000.00",          // Augusto: "R$10.000,00 avista pix"
-    compareAtPrice: "14310.00", // Augusto: "em até 18x de 795,00" => 18 × 795 = 14.310
+    price: "10000.00",         // Augusto: "R$10.000,00 avista pix"
+    // sem compareAtPrice: 18×795 = 14.310 nunca foi preço de venda real, e virava
+    // um "desconto" de 43% fora do padrão dos outros 3. Decisão do Gabriel, 17/09.
+    compareAtPrice: null,
     weight: 20.5,               // 14,9 kg líq. + AMS 2 Pro + embalagem
     images: [
+      // ⚠️ NÃO reincluir `combo_2026.avif`: é arte promocional do 3dprime, com preço e
+      // WhatsApp DELES. O Augusto mandou tirar (17/09). Removida da loja e do Bling.
       "https://3dprime.com.br/wp-content/uploads/3DPRIME_P2SE-scaled-1.avif",
-      "https://3dprime.com.br/wp-content/uploads/combo_2026.avif",
     ],
     descriptionHtml: pdp({
       lead: "A Bambu Lab P2S é a evolução da icônica P1S: mesma confiabilidade, agora com extrusora servo PMSM, calibração ativa de fluxo e detecção de falhas por IA. Acompanha o <strong>AMS 2 Pro</strong>, que seca o filamento 30% mais rápido e libera impressão multicor automática com até 4 materiais.",
@@ -241,7 +244,7 @@ function main() {
         optionValues: [{ optionName: "Título", name: "Padrão" }],
         sku: p.sku,
         price: p.price,
-        compareAtPrice: p.compareAtPrice,
+        ...(p.compareAtPrice ? { compareAtPrice: p.compareAtPrice } : {}),
         inventoryItem: { tracked: true, measurement: { weight: { value: p.weight, unit: "KILOGRAMS" } } },
       }],
     };

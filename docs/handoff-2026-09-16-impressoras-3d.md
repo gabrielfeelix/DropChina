@@ -124,6 +124,49 @@ por request, e `changeFromQuantity` dentro de `InventoryQuantityInput`. Os campo
 
 ---
 
+## Vitrine da home (17/09)
+
+As 4 impressoras entraram nas duas vitrines e o rodízio do destaque foi destravado.
+
+| Seção da home | Como escolhe | O que foi feito |
+|---|---|---|
+| **Mais vendidos** (`best_sellers`) | coleção automática `mais-vendidos`, regra = tag `mais-vendido` | adicionada a tag `mais-vendido` nos 4 produtos |
+| **Aproveite antes que acabe** (`second_collection`) | coleção **manual** `ofertas-relampago` | os 4 adicionados via `collectionAddProducts` |
+| **Produto em destaque** (`featured_product_main`) | rodízio diário na coleção `impressao-3d` | ver abaixo |
+
+### O rodízio estava DESLIGADO — e ninguém tinha percebido
+
+`sections/dc-featured-product.liquid:1-11` só sorteia **se o campo `product` estiver vazio**:
+
+```liquid
+assign p = section.settings.product
+if p == blank or p == nil          # ← só entra aqui se NÃO houver produto fixo
+  assign fp_idx = 'now' | date: '%j' | plus: 0 | modulo: fp_size
+  assign p = fp_col.products[fp_idx]
+```
+
+O `index.json` tinha a Snapmaker **fixada** em `product`, o que sobrepõe a coleção. Resultado: a
+seção mostrava sempre o mesmo produto, apesar de existir toda a lógica de rodízio. O próprio
+schema diz (`dc-featured-product.liquid:549`): *"Produto fixo (opcional) … Vazio = usa o handle acima"*.
+
+**Fix:** `"product": ""` no `templates/index.json`. O rodízio é `dia-do-ano modulo tamanho-da-coleção`,
+então **troca de impressora sozinho todo dia**, girando entre as 4 de `impressao-3d`.
+Confirmado no ar: o destaque agora é o Bambu Lab A1, não mais a Snapmaker.
+
+⚠️ Como o rodízio usa o dia do ano, o produto **só muda à meia-noite** — não adianta recarregar
+a página esperando ver outro.
+
+### Pendência que isso expõe
+
+A **P2S Combo aparece nas duas vitrines com estoque 0** (decisão do Gabriel: subir as 4 mesmo
+assim). Ela renderiza como card esgotado a 42% de opacidade — exatamente a queixa "29% da vitrine
+apagada" que já está no `STATUS.md`. Some quando o estoque dela entrar.
+
+O **Bambu A1 está 10 no Bling e 0 na Shopify**: vínculo novo, push nativo ainda não rodou.
+Tentei forçar pela CLI e bati em `ACCESS_DENIED — write_inventory` (ver seção acima).
+
+---
+
 ## 🔴 O que falta — e por que ninguém vende ainda
 
 1. **Estoque lançado em 17/09** (pedido do Gabriel): **10** no `A1 mini`, `Bambu A1` e
