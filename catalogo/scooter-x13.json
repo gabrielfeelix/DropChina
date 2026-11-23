@@ -1,0 +1,56 @@
+{
+  "_fonte": "Pedido do Augusto 22/11/2026. Preço do banner aprovado (R$ 4.500 à vista / 10x R$ 550). Descrição do anúncio ML enviada pelo Gabriel. Fotos do anúncio do parceiro SMARTDEVICE (autorizado). Caixa 135x65x33 cm, 65 kg. 10 un por cor.",
+  "sku": "DC-AZM-X13",
+  "nome": "Scooter Elétrica DC AZM X13 1000W Aro 14 Bateria de Lítio Removível",
+  "marca": "AZM",
+  "_preco": "Padrão da loja (dc-pdp.liquid): preco = valor CHEIO do cartão; Pix vai no metafield dropchina.pix_price. Banner: R$ 4.500 à vista · 10x R$ 550.",
+  "preco": 5500,
+  "precoPix": 4500,
+  "parcelas": 10,
+  "estoquePorCor": 10,
+  "pesoBrutoKg": 65,
+  "dimensoesCm": { "largura": 135, "altura": 65, "profundidade": 33 },
+  "fotosGerais": [
+    "https://http2.mlstatic.com/D_640010-MLB120013284856_112026-F.jpg",
+    "https://http2.mlstatic.com/D_677386-MLB120013536160_112026-F.jpg",
+    "https://http2.mlstatic.com/D_867625-MLB120012790738_112026-F.jpg"
+  ],
+  "cores": [
+    { "cor": "Vermelho", "sufixo": "VERMELHO", "fotos": [
+      "https://http2.mlstatic.com/D_626352-MLB120013743020_112026-F.jpg",
+      "https://http2.mlstatic.com/D_709603-MLB120013539520_112026-F.jpg",
+      "https://http2.mlstatic.com/D_949813-MLB121764505117_112026-F.jpg",
+      "https://http2.mlstatic.com/D_902724-MLB121764535147_112026-F.jpg",
+      "https://http2.mlstatic.com/D_685472-MLB121764094713_112026-F.jpg" ] },
+    { "cor": "Preto", "sufixo": "PRETO", "fotos": [
+      "https://http2.mlstatic.com/D_629966-MLB120013538758_112026-F.jpg",
+      "https://http2.mlstatic.com/D_992044-MLB120013741512_112026-F.jpg",
+      "https://http2.mlstatic.com/D_711689-MLB120013303882_112026-F.jpg",
+      "https://http2.mlstatic.com/D_686804-MLB120013741686_112026-F.jpg" ] },
+    { "cor": "Azul", "sufixo": "AZUL", "fotos": [
+      "https://http2.mlstatic.com/D_660957-MLB120012636552_112026-F.jpg",
+      "https://http2.mlstatic.com/D_642779-MLB121762072507_112026-F.jpg",
+      "https://http2.mlstatic.com/D_993208-MLB120012842400_112026-F.jpg",
+      "https://http2.mlstatic.com/D_670123-MLB120013430258_112026-F.jpg",
+      "https://http2.mlstatic.com/D_937774-MLB120012842458_112026-F.jpg" ] },
+    { "cor": "Branco", "sufixo": "BRANCO", "fotos": [
+      "https://http2.mlstatic.com/D_788210-MLB121762068483_112026-F.jpg",
+      "https://http2.mlstatic.com/D_804129-MLB120013739074_112026-F.jpg",
+      "https://http2.mlstatic.com/D_960727-MLB120013280552_112026-F.jpg",
+      "https://http2.mlstatic.com/D_964819-MLB120014508450_112026-F.jpg",
+      "https://http2.mlstatic.com/D_957010-MLB120013015956_112026-F.jpg",
+      "https://http2.mlstatic.com/D_968988-MLB120012131828_112026-F.jpg",
+      "https://http2.mlstatic.com/D_956546-MLB120012897714_112026-F.jpg",
+      "https://http2.mlstatic.com/D_952158-MLB121761954009_112026-F.jpg" ] },
+    { "cor": "Cinza", "sufixo": "CINZA", "fotos": [
+      "https://http2.mlstatic.com/D_733043-MLB120013028596_112026-F.jpg",
+      "https://http2.mlstatic.com/D_684468-MLB121764209325_112026-F.jpg",
+      "https://http2.mlstatic.com/D_856124-MLB120012778372_112026-F.jpg",
+      "https://http2.mlstatic.com/D_814323-MLB120013506352_112026-F.jpg",
+      "https://http2.mlstatic.com/D_889972-MLB120013476796_112026-F.jpg",
+      "https://http2.mlstatic.com/D_725479-MLB121764271159_112026-F.jpg",
+      "https://http2.mlstatic.com/D_749729-MLB120013292634_112026-F.jpg",
+      "https://http2.mlstatic.com/D_867303-MLB120013730178_112026-F.jpg" ] }
+  ],
+  "descricaoHtml": "<h3>POTÊNCIA E DESEMPENHO</h3>\n<p>Esta moto elétrica oferece um motor potente de 1000W, garantindo uma condução ágil e eficiente para deslocamentos urbanos.</p>\n<h3>DESTAQUES</h3>\n<ul><li>Motor potente de 1000W</li><li>Bateria de Lítio 48–51V removível</li><li>Autonomia de aproximadamente 40 a 55km por carga</li><li>Velocidade máxima de 32 km/h</li><li>3 modos de condução: Eco, Normal e Sport</li><li>Suporta até 150 kg</li><li>Econômica e silenciosa</li><li>Cesta frontal para pequenos objetos</li><li>Farol em LED</li><li>Painel em LED</li><li>Desbloqueio por aproximação NFC</li><li>Alarme com controle remoto</li></ul>\n<h3>DESIGN E CONFORTO</h3>\n<p>Com um design moderno e ergonômico, proporciona conforto e segurança para o piloto.</p>\n<h3>RECOMENDAÇÕES</h3>\n<p>Ideal para adultos que buscam uma alternativa sustentável e econômica para o transporte diário. Verifique sempre as condições da bateria e mantenha a manutenção em dia para melhor desempenho.</p>\n<h3>MONTAGEM</h3>\n<p>O produto requer montagem. Consulte no campo de perguntas quais etapas são necessárias para preparar a scooter para uso.</p>\n<h3>SCOOTER ELÉTRICA AZM X13 1000 W</h3>\n<p>Mais praticidade nos seus deslocamentos, com cesta frontal e bateria removível.</p>\n<p>A AZM X13 reúne motor elétrico de 1.000 W, rodas aro 14 e recursos que facilitam o uso cotidiano. A cesta permite acomodar pequenos objetos, enquanto a bateria removível facilita o acesso à bateria para recarga.</p>\n<h3>BATERIA REMOVÍVEL</h3>\n<p>A bateria de íons de lítio pode ser retirada da scooter para recarga. Siga as orientações do fabricante sobre carregador, conexão e cuidados de conservação.</p>\n<h3>CUIDADOS E UTILIZAÇÃO</h3>\n<p>Siga o manual do fabricante quanto à montagem, recarga, capacidade de carga e manutenção.</p>\n<p>A autonomia varia conforme peso transportado, percurso, velocidade, calibragem dos pneus e condições de utilização.</p>\n<p>A circulação deve respeitar o enquadramento do equipamento e as regras aplicáveis ao local de uso.</p>\n<h3>GARANTIA</h3>\n<p>Garantia de fábrica de 3 meses.</p>"
+}

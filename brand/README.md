@@ -4,6 +4,10 @@
 > aplicações. Esta pasta guarda os **assets** quando criados. Pesquisa jun/2026.
 > Obs: `design-oficial/` é referência do TEMA da loja; aqui é a IDENTIDADE da MARCA (não confundir).
 
+> 📘 **Procurando o que a marca JÁ é?** Está em **[`DOSSIE-MARCA.md`](DOSSIE-MARCA.md)** —
+> posicionamento, público, tom de voz, paleta e tipografia vivas, logo aprovada, contas no ar e
+> o que falta. Este README aqui é o *manual de como se faz*; o dossiê é *o que existe hoje*.
+
 ## O que um Manual da Marca contém
 - **Logo + variações:** horizontal, vertical, símbolo isolado, monocromático, negativo, favicon.
 - **Regras do logo:** área de proteção, tamanho mínimo, proporção, usos proibidos.

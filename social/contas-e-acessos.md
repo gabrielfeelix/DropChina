@@ -2,7 +2,7 @@
 
 > Fonte única de verdade das contas, handles, links e IDs da frente de crescimento.
 > Preencher conforme criar/confirmar. Marcar ⬜ pendente · 🟡 em andamento · ✅ pronto.
-> Última atualização: 2026-08-23.
+> Última atualização: 2026-09-06.
 >
 > 🔐 **Senhas não entram aqui.** Só login/handle/ID. As senhas ficam em `senhas.local.md` na raiz
 > (gitignored, só na máquina do Gabriel).
@@ -62,7 +62,7 @@ no registro.br até 2034 e é nosso —, mas até lá vale ter recuperação sec
 | Google Tag | ✅ | **`GT-KDQF3CD7`** | instalada junto com o GA4 pelo app Google & YouTube |
 | Search Console | ✅ | propriedade de **domínio** `dropchinaoficial.com.br` | validado 23/08 por TXT no DNS · **sitemap enviado**, lido com sucesso |
 | Google Meu Negócio | 🟡 | ficha **própria criada 23/08** · `DropChina` · Loja de Informática | verificação por correspondência, **até 5 dias**. Endereço: Rua Mandirituba 216, Fundos — Afonso Pena, São José dos Pinhais/PR, 83045-030 (o fiscal, da Receita). Cobertura: Brasil. Falta corrigir o **horário**, que está "Fechado" — o site diz Seg-Sáb 8h-20h |
-| ⚠️ Ficha FALSA no Google | 🚨 | `DropChina — R. Santo Inácio de Loyola, Guabirotuba, Curitiba-PR, 81520-250` · gerenciada por `co…@gmail.com` | **Não é do Augusto e não é de agência antiga: é alguém se passando pela empresa.** Denunciar em Maps → Sugerir uma edição → Fechar ou remover, e pelo *Business Redressal Complaint Form*. Guardar print antes |
+| ~~Ficha de terceiro no Google~~ | ✅ **RESOLVIDO** | — | **Resolvido pelo Gabriel (set/2026).** Não era agência nem fraude contra a empresa: era outro negócio, de um comerciante conhecido como "China", que já ocupava o nome no Google Meu Negócio. O nome foi conquistado e **a ficha hoje é da DropChina**. O texto anterior deste campo estava errado |
 | Merchant Center | ✅ | conta **`5843491607`** | criada 23/08 e **Active**. ⚠️ O domínio estava reivindicado por outra conta — resolvido com **"Transfer my domain"**, que funcionou porque o Search Console já validava a `contato@`. Feed ainda com 0 produtos (sincroniza em horas) |
 | **Microsoft Clarity ID** | ✅ | **`y70lfm3dio`** | projeto `Dropchina` criado 23/08 · app instalado na Shopify, ligar o embed `Clarity JS` no tema |
 
@@ -88,6 +88,11 @@ no registro.br até 2034 e é nosso —, mas até lá vale ter recuperação sec
 - **Blog:** 10+ artigos publicados desde 07/jul.
 
 ## 📓 Log
+- **2026-09-06** — Correção de dois registros que estavam **errados** neste arquivo. (1) A "ficha
+  FALSA no Google" não era fraude nem agência: era outro negócio (um comerciante conhecido como
+  "China") que já ocupava o nome no Google Meu Negócio. O Gabriel conquistou o nome e **a ficha
+  hoje é da DropChina**. (2) A página do **Reclame Aqui** também já pertence à empresa. Ambos
+  foram resolvidos em sessões fora desta máquina, por isso os documentos ficaram para trás.
 - **2026-08-23** — **Search Console validado** (propriedade de domínio, TXT no cPanel) e
   `https://dropchinaoficial.com.br/sitemap.xml` enviado com sucesso. ⚠️ Em propriedade de domínio
   o campo de sitemap exige a **URL completa** — só `sitemap.xml` é rejeitado. Os 5 sub-sitemaps
@@ -109,7 +114,7 @@ no registro.br até 2034 e é nosso —, mas até lá vale ter recuperação sec
 | Item | Status | Valor | Observação |
 |---|---|---|---|
 | Judge.me | ✅ | app instalado + App Embed ativo (23/08) | widget "Avaliações verificadas" no ar na página de produto, ainda sem avaliação |
-| Reclame Aqui | ⏸️ | **página já existe** — `DROPCHINA LTDA`, criada há 2 anos | 1.250 visualizações/12 meses · **1 reclamação** · sem selo · 0/7 do cadastro. Assumir exige validação por `fiscal@descontabilidade.com.br` (contabilidade) **ou** biometria da responsável legal **NATALIA W\*\*\* P\*\*\* S\*\*\*** na Receita Federal |
+| Reclame Aqui | ✅ | `DROPCHINA LTDA` | **A página é da empresa** (confirmado pelo Gabriel em set/2026). Histórico: 1.250 visualizações/12 meses, 1 reclamação |
 
 ## ⚠️ Ainda pendente
 - **Conta de anúncio Meta:** login atual é agência (nenhuma é DropChina). Decidir criar/apontar — só urge quando abrir mídia paga.

@@ -26,6 +26,11 @@
         type="image/png"
         href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
       >
+    {%- else -%}
+      {%- comment -%} Favicon oficial (símbolo DC) do kit de identidade visual — usado enquanto não houver um no admin {%- endcomment -%}
+      <link rel="icon" type="image/png" sizes="32x32" href="{{ 'dropchina-favicon-32.png' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="48x48" href="{{ 'dropchina-favicon-48.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'dropchina-favicon-48.png' | asset_url }}">
     {%- endif -%}
 
     {% # theme-check-disable RemoteAsset %}

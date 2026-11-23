@@ -13,6 +13,8 @@ DROPCHINA.xlsx
 # Cofre local de senhas (nunca versionar)
 senhas.local.md
 *.local.md
+*.local.pdf
+DropChina-Acessos-*.pdf
 
 # Tokens e auth da Shopify CLI
 .shopify/
@@ -58,3 +60,6 @@ banner*.png
 
 # MCP local (cwd absoluto, específico da máquina)
 .mcp.json
+
+# Backups gerados (imagens, catálogo) — regeráveis, não versionar
+backups/

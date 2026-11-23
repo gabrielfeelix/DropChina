@@ -64,7 +64,7 @@ async function mapaShopify(token: string) {
       query($cursor: String) {
         products(first: 100, after: $cursor) {
           pageInfo { hasNextPage endCursor }
-          edges { node { variants(first: 3) { edges { node {
+          edges { node { variants(first: 20) { edges { node {
             sku inventoryQuantity inventoryItem { id tracked }
           } } } } }
         }
